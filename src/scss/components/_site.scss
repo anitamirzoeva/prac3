@@ -13,7 +13,7 @@ body {
     sans-serif;
 }
 body:has(.modal[open]),
-body:has(.site--open:not(.site--4)) {
+body:has(.site--open) {
   overflow: hidden;
 }
 button,
@@ -69,15 +69,6 @@ p {
   background: #ffffffe8;
   z-index: 3;
 }
-.site--4 .shade {
-  display: none;
-}
-.reopen {
-  padding: 24px;
-}
-.site--open .reopen {
-  visibility: hidden;
-}
 @include m.tablet {
   .site {
     --gap: 24px;
@@ -86,12 +77,5 @@ p {
 @include m.desktop {
   .site {
     --gap: 32px;
-  }
-  .site--6 {
-    display: grid;
-    grid-template-columns: 320px 1fr;
-  }
-  .site--6 .shade {
-    display: none;
   }
 }

@@ -69,11 +69,6 @@
     display: flex;
   }
 }
-@include m.desktop {
-  .intro__actions {
-    display: flex;
-  }
-}
 @media (min-width: 1120px) {
   .intro {
     padding-top: 42px;
