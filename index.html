@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Боковое меню · Мирзоева Анита</title>
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <div class="site site--4">
+      <aside class="menu" aria-label="Меню">
+        <div class="menu__head">
+          <button
+            class="icon icon--close"
+            type="button"
+            aria-label="Закрыть меню"
+            data-action="close"
+          >
+            <img width="22" height="22" src="./src/assets/icons/close.svg" alt="" /></button
+          ><img width="98" height="52" src="./src/assets/icons/logo.svg" alt="CPS" /><button
+            class="icon icon--search"
+            type="button"
+            aria-label="Поиск"
+            data-action="search"
+          >
+            <img width="22" height="22" src="./src/assets/icons/search.svg" alt="" />
+          </button>
+        </div>
+        <nav class="menu__links">
+          <a class="menu__link" href="#devices">Ремонт техники</a
+          ><a class="menu__link" href="#services">Услуги и сервисы</a
+          ><a class="menu__link" href="#business">Корпоративным клиентам</a
+          ><a class="menu__link" href="#seller">Продавцам техники</a
+          ><a class="menu__link" href="#partner">Партнерам</a
+          ><a class="menu__link" href="#manufacturer">Производителям</a
+          ><a class="menu__link" href="#centers">Наши сервисные центры</a
+          ><a class="menu__link" href="#contacts">Контакты</a>
+        </nav>
+        <div class="menu__bottom" id="contacts">
+          <div class="menu__contacts">
+            <button
+              class="icon icon--call"
+              type="button"
+              aria-label="Заказать звонок"
+              data-action="call"
+            >
+              <img width="22" height="22" src="./src/assets/icons/call.svg" alt="" /></button
+            ><button
+              class="icon icon--chat"
+              type="button"
+              aria-label="Обратная связь"
+              data-action="chat"
+            >
+              <img width="22" height="22" src="./src/assets/icons/chat.svg" alt="" /></button
+            ><button class="icon icon--user" type="button" aria-label="Профиль" data-action="user">
+              <img width="22" height="22" src="./src/assets/icons/user.svg" alt="" />
+            </button>
+          </div>
+          <a href="mailto:mail@cps.com">mail@cps.com</a
+          ><a class="menu__phone" href="tel:88008908900">8 800 890 8900</a>
+          <div class="menu__languages">
+            <button aria-pressed="true">RU</button><button aria-pressed="false">EN</button
+            ><button aria-pressed="false">CH</button>
+          </div>
+        </div>
+      </aside>
+      <button class="shade" aria-label="Скрыть меню" data-action="close"></button
+      ><button class="reopen" data-action="menu">Открыть меню</button>
+      <dialog class="modal" aria-labelledby="modal-title">
+        <button
+          class="icon icon--close"
+          type="button"
+          aria-label="Закрыть окно"
+          data-action="dismiss"
+        >
+          <img width="22" height="22" src="./src/assets/icons/close.svg" alt="" />
+        </button>
+        <h2 class="title" id="modal-title">Обратная связь</h2>
+        <div class="modal__content"></div>
+      </dialog>
+    </div>
+  </body>
+</html>
+
