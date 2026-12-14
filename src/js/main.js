@@ -1,19 +1,57 @@
-import './scss/main.scss'
+import Swiper from 'swiper'
+import { Pagination } from 'swiper/modules'
+import 'swiper/css'
+import 'swiper/css/pagination'
+import '../styles/main.scss'
 
 const site = document.querySelector('.site')
 const menu = document.querySelector('.menu')
 const modal = document.querySelector('.modal')
 const content = modal.querySelector('.modal__content')
 const heading = modal.querySelector('.title')
-const desktop = matchMedia('(min-width:1120px)')
+const mobile = matchMedia('(max-width:767px)')
+const desktop = matchMedia('(min-width:1440px)')
+
+const sliders = new Map()
+
+function layout() {
+  document.querySelectorAll('.swiper').forEach((element) => {
+    if (mobile.matches && !sliders.has(element)) {
+      sliders.set(
+        element,
+        new Swiper(element, {
+          modules: [Pagination],
+          slidesPerView: 'auto',
+          spaceBetween: 16,
+          observer: true,
+          pagination: {
+            el: element.querySelector('.swiper-pagination'),
+            clickable: true,
+            type: 'bullets',
+          },
+        }),
+      )
+    } else if (!mobile.matches && sliders.has(element)) {
+      sliders.get(element).destroy(true, true)
+      sliders.delete(element)
+    }
+  })
+}
+mobile.addEventListener('change', layout)
+layout()
+
 function showMenu(open) {
+  if (!menu) return
   site.classList.toggle('site--open', open)
   site.querySelector('[data-action="menu"]').setAttribute('aria-expanded', String(open))
   site.querySelector('.content')?.toggleAttribute('inert', open)
   site.querySelector('.top')?.toggleAttribute('inert', open)
   if (open) menu.querySelector('button').focus({ preventScroll: true })
 }
-desktop.addEventListener('change', () => showMenu(false))
+
+desktop.addEventListener('change', () => {
+  showMenu(false)
+})
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && !modal.open && site.classList.contains('site--open')) {
     showMenu(false)
@@ -24,9 +62,11 @@ document.addEventListener('keydown', (event) => {
 document.querySelectorAll('.more').forEach((button) =>
   button.addEventListener('click', () => {
     const expanded = button.getAttribute('aria-expanded') !== 'true'
-    button.previousElementSibling.classList.toggle('intro__text--open', expanded)
+    const catalog = button.closest('.catalog')
+    if (catalog) catalog.classList.toggle('catalog--open', expanded)
+    else button.previousElementSibling.classList.toggle('intro__text--open', expanded)
     button.setAttribute('aria-expanded', String(expanded))
-    button.textContent = expanded ? 'Скрыть' : 'Читать далее'
+    button.textContent = expanded ? 'Скрыть' : catalog ? 'Показать все' : 'Читать далее'
   }),
 )
 
@@ -43,6 +83,10 @@ const original = document.querySelector('.intro__text')?.innerHTML
 tabs.forEach((tab, i) =>
   tab.addEventListener('click', () => {
     for (const item of tabs) item.setAttribute('aria-pressed', String(tab === item))
+    const section = document.getElementById(
+      ['brands', 'devices', 'prices', 'centers', 'business', 'reviews'][i],
+    )
+    if (section) return section.scrollIntoView()
     const text = document.querySelector('.intro__text')
     text.innerHTML = i === 0 ? original : '<p>' + descriptions[i] + '</p>' + original
     text.classList.remove('intro__text--open')

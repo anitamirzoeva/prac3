@@ -1,0 +1,37 @@
+@use '../variables' as v;
+@use '../mixins' as m;
+.site {
+  --gap: 16px;
+  max-width: v.$width;
+  margin: auto;
+}
+.content {
+  min-width: 0;
+}
+.shade {
+  display: none;
+}
+.site--open .shade {
+  display: block;
+  position: fixed;
+  inset: 0;
+  background: #ffffffe8;
+  z-index: 3;
+}
+@include m.tablet {
+  .site {
+    --gap: 24px;
+  }
+}
+@include m.desktop {
+  .site {
+    --gap: 32px;
+  }
+  .site--6 {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+  }
+  .site--6 .shade {
+    display: none;
+  }
+}

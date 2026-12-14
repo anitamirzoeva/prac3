@@ -46,8 +46,9 @@
     width: 120px;
   }
 }
-@media (min-width: 1120px) {
-  .site--3 .top {
+
+@include m.desktop {
+  .top {
     display: none;
   }
 }

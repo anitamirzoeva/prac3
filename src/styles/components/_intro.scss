@@ -42,9 +42,7 @@
   object-fit: cover;
   margin-top: 16px;
 }
-.site--3 {
-  max-width: 1120px;
-}
+
 @include m.tablet {
   .intro__body {
     display: flex;
@@ -64,8 +62,9 @@
     width: 50%;
   }
 }
-@media (min-width: 1120px) {
-  .site--3 .intro__actions {
+
+@include m.desktop {
+  .intro__actions {
     display: flex;
   }
 }

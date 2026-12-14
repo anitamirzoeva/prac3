@@ -65,3 +65,14 @@
   gap: 8px;
   margin-top: clamp(0px, 5vh - 26px, 32px);
 }
+@include m.desktop {
+  .site--6 .menu {
+    position: sticky;
+    display: flex;
+    height: 100vh;
+    box-shadow: none;
+  }
+  .site--6 .menu__head .icon--close {
+    display: none;
+  }
+}
