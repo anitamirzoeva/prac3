@@ -41,7 +41,6 @@ mobile.addEventListener('change', layout)
 layout()
 
 function showMenu(open) {
-  if (!menu) return
   site.classList.toggle('site--open', open)
   site.querySelector('[data-action="menu"]').setAttribute('aria-expanded', String(open))
   site.querySelector('.content')?.toggleAttribute('inert', open)
@@ -71,24 +70,19 @@ document.querySelectorAll('.more').forEach((button) =>
 )
 
 const tabs = [...document.querySelectorAll('.tabs__item')]
-const descriptions = [
-  'Обслуживаем Lenovo, Samsung, Apple, ViewSonic, Bosch, HP, Acer и Sony.',
-  'Ремонтируем ноутбуки, планшеты, компьютеры, мониторы и смартфоны.',
-  'Диагностика бесплатна. Стоимость ремонта согласуем после осмотра.',
-  'Уточните ближайший адрес по телефону 8 800 890 8900.',
-  'Для постоянных клиентов предусмотрены индивидуальные условия обслуживания.',
-  'Поделитесь впечатлениями о работе сервисного центра через форму обратной связи.',
-]
-const original = document.querySelector('.intro__text')?.innerHTML
-tabs.forEach((tab, i) =>
+const descriptions = {
+  centers: 'Уточните ближайший адрес по телефону 8 800 890 8900.',
+  reviews: 'Поделитесь впечатлениями о работе сервисного центра через форму обратной связи.',
+}
+const text = document.querySelector('.intro__text')
+const original = text.innerHTML
+tabs.forEach((tab) =>
   tab.addEventListener('click', () => {
     for (const item of tabs) item.setAttribute('aria-pressed', String(tab === item))
-    const section = document.getElementById(
-      ['brands', 'devices', 'prices', 'centers', 'business', 'reviews'][i],
-    )
+    const key = tab.dataset.tab
+    const section = document.getElementById(key)
     if (section) return section.scrollIntoView()
-    const text = document.querySelector('.intro__text')
-    text.innerHTML = i === 0 ? original : '<p>' + descriptions[i] + '</p>' + original
+    text.innerHTML = '<p>' + descriptions[key] + '</p>' + original
     text.classList.remove('intro__text--open')
     text.nextElementSibling.textContent = 'Читать далее'
     text.nextElementSibling.setAttribute('aria-expanded', 'false')
