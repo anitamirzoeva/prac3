@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node tools/offline.js",
+    "build": "vite build",
     "preview": "vite preview",
     "format": "prettier --write ."
   },
@@ -26,4 +26,3 @@
     "iOS >= 9"
   ]
 }
-
